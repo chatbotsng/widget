@@ -1,0 +1,271 @@
+:host {
+  all: initial;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.4;
+  color: #111827;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+.cb-root {
+  --cb-primary: #6D45E8;
+  --cb-icon-color: #FFFFFF;
+  --cb-offset-x: 20px;
+  --cb-offset-y: 20px;
+  --cb-launcher-size: 56px;
+  --cb-icon-size: 26px;
+  --cb-radius: 16px;
+  --cb-popup-width: 400px;
+  --cb-popup-height: 620px;
+  --cb-surface: #FFFFFF;
+  --cb-surface-subtle: #F8FAFC;
+  --cb-border: rgba(15, 23, 42, 0.08);
+  --cb-text: #0F172A;
+  --cb-text-muted: #64748B;
+  --cb-shadow-launcher: 0 8px 24px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.12);
+  --cb-shadow-launcher-hover: 0 12px 30px rgba(15, 23, 42, 0.24), 0 4px 10px rgba(15, 23, 42, 0.14);
+  --cb-shadow-greeting: 0 10px 28px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.08);
+  --cb-shadow-popup: 0 24px 64px rgba(15, 23, 42, 0.22), 0 8px 20px rgba(15, 23, 42, 0.10);
+  --cb-badge-bg: #EF4444;
+  --cb-badge-text: #FFFFFF;
+
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cb-root[data-theme="dark"] {
+  --cb-surface: #0F172A;
+  --cb-surface-subtle: #1E293B;
+  --cb-border: rgba(148, 163, 184, 0.18);
+  --cb-text: #F8FAFC;
+  --cb-text-muted: #94A3B8;
+  --cb-shadow-greeting: 0 12px 32px rgba(2, 6, 23, 0.5), 0 2px 8px rgba(2, 6, 23, 0.35);
+  --cb-shadow-popup: 0 24px 64px rgba(2, 6, 23, 0.62), 0 8px 20px rgba(2, 6, 23, 0.42);
+}
+
+.cb-launcher-wrap {
+  position: fixed;
+  bottom: calc(var(--cb-offset-y) + env(safe-area-inset-bottom, 0px));
+  right: calc(var(--cb-offset-x) + env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cb-root[data-position="bottom-left"] .cb-launcher-wrap {
+  right: auto;
+  left: calc(var(--cb-offset-x) + env(safe-area-inset-left, 0px));
+  align-items: flex-start;
+}
+
+.cb-launcher-wrap--hidden {
+  display: none;
+}
+
+.cb-launcher-wrap--mobile-open {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cb-launcher {
+  pointer-events: auto;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cb-launcher-size);
+  height: var(--cb-launcher-size);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 9999px;
+  background-color: var(--cb-primary);
+  color: var(--cb-icon-color);
+  cursor: pointer;
+  box-shadow: var(--cb-shadow-launcher);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 180ms ease;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cb-launcher:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: var(--cb-shadow-launcher-hover);
+  filter: brightness(1.05);
+}
+
+.cb-launcher:active {
+  transform: scale(0.95);
+}
+
+.cb-launcher:focus-visible {
+  box-shadow:
+    var(--cb-shadow-launcher-hover),
+    0 0 0 3px #FFFFFF,
+    0 0 0 6px var(--cb-primary);
+}
+
+.cb-launcher__icon {
+  position: absolute;
+  width: var(--cb-icon-size);
+  height: var(--cb-icon-size);
+  transition:
+    opacity 180ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.cb-launcher__icon--open {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.cb-launcher__icon--close {
+  opacity: 0;
+  transform: scale(0.6) rotate(-90deg);
+}
+
+.cb-launcher[aria-expanded="true"] .cb-launcher__icon--open {
+  opacity: 0;
+  transform: scale(0.6) rotate(90deg);
+}
+
+.cb-launcher[aria-expanded="true"] .cb-launcher__icon--close {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.cb-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  background-color: var(--cb-badge-bg);
+  color: var(--cb-badge-text);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  border: 2px solid var(--cb-surface);
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.4);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 180ms ease, transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cb-badge--visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.cb-badge--dot {
+  top: 1px;
+  right: 1px;
+  min-width: 14px;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+}
+
+.cb-greeting {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: min(260px, calc(100vw - 48px));
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--cb-border);
+  background-color: var(--cb-surface);
+  color: var(--cb-text);
+  font-size: 13.5px;
+  line-height: 1.45;
+  box-shadow: var(--cb-shadow-greeting);
+  cursor: pointer;
+  transform-origin: bottom right;
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  visibility: hidden;
+  transition:
+    opacity 220ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 220ms ease;
+}
+
+.cb-root[data-position="bottom-left"] .cb-greeting {
+  transform-origin: bottom left;
+}
+
+.cb-greeting--visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+}
+
+.cb-greeting__text {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--cb-text);
+  word-wrap: break-word;
+}
+
+.cb-greeting__dismiss {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin: -2px -4px -2px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--cb-text-muted);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.cb-greeting__dismiss:hover {
+  background-color: var(--cb-surface-subtle);
+  color: var(--cb-text);
+}
+
+.cb-greeting__dismiss:focus-visible {
+  outline: 2px solid var(--cb-primary);
+  outline-offset: 1px;
+}
+
+.cb-greeting__dismiss svg {
+  width: 12px;
+  height: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cb-launcher,
+  .cb-launcher__icon,
+  .cb-badge,
+  .cb-greeting {
+    transition: none !important;
+  }
+}

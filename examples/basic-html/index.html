@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatbotNg — Basic HTML Example</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        color: #111827;
+        background: #f8fafc;
+        line-height: 1.6;
+      }
+      main {
+        max-width: 720px;
+        margin: 48px auto;
+        padding: 32px;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 20px;
+      }
+      button {
+        padding: 10px 16px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        background: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.primary {
+        background: #6d45e8;
+        color: #fff;
+        border-color: #6d45e8;
+      }
+      pre {
+        margin-top: 20px;
+        padding: 14px;
+        background: #0f172a;
+        color: #e2e8f0;
+        border-radius: 10px;
+        font-size: 13px;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>ChatbotNg Basic HTML Example</h1>
+      <p>
+        This standalone page loads <code>dist/widget.js</code> directly with zero external
+        dependencies and initializes the widget using <code>new ChatbotNg({...})</code>.
+      </p>
+      <p>
+        Replace <code>url</code> with your public Chatbots.ng URL (for example,
+        <code>https://chat.example.com</code>). The widget automatically loads
+        <code>/embed</code> lazily when the visitor opens the chat.
+      </p>
+
+      <div class="controls">
+        <button class="primary" id="btn-open">Open</button>
+        <button id="btn-close">Close</button>
+        <button id="btn-toggle">Toggle</button>
+        <button id="btn-position">Switch Position</button>
+        <button id="btn-theme">Switch Theme</button>
+        <button id="btn-destroy">Destroy</button>
+      </div>
+
+      <pre id="log">Event log ready...</pre>
+    </main>
+
+    <script src="../../dist/widget.js"></script>
+    <script>
+      const logEl = document.getElementById("log");
+      function log(message) {
+        const line = `[${new Date().toLocaleTimeString()}] ${message}`;
+        logEl.textContent = `${line}\n${logEl.textContent}`;
+      }
+
+      // Local running Chatbots.ng app URL (replace with your HTTPS URL in production).
+      const chatbot = new ChatbotNg({
+        url: "http://127.0.0.1:40463",
+        position: "bottom-right",
+        appearance: {
+          theme: "light",
+          primaryColor: "#6D45E8",
+          launcherIcon: "chat",
+          size: "medium",
+        },
+        popup: {
+          width: 400,
+          height: 620,
+          mobileFullScreen: true,
+          title: "Chatbots.ng Support",
+          subtitle: "Typically replies instantly",
+        },
+        behavior: {
+          autoOpen: false,
+          showGreeting: true,
+          greetingMessage: "Hi there! How can we help you today?",
+          rememberState: false,
+          lazyLoad: true,
+        },
+      });
+
+      chatbot.on("open", () => log("Event: open"));
+      chatbot.on("close", () => log("Event: close"));
+      chatbot.on("ready", () => log("Event: ready"));
+      chatbot.on("error", (err) => log(`Event: error — ${err.message}`));
+      chatbot.on("update", () => log("Event: update"));
+      chatbot.on("destroy", () => log("Event: destroy"));
+
+      let currentPosition = "bottom-right";
+      let currentTheme = "light";
+
+      document.getElementById("btn-open").addEventListener("click", () => chatbot.open());
+      document.getElementById("btn-close").addEventListener("click", () => chatbot.close());
+      document.getElementById("btn-toggle").addEventListener("click", () => chatbot.toggle());
+      document.getElementById("btn-position").addEventListener("click", () => {
+        currentPosition = currentPosition === "bottom-right" ? "bottom-left" : "bottom-right";
+        chatbot.update({ position: currentPosition });
+        log(`Updated position -> ${currentPosition}`);
+      });
+      document.getElementById("btn-theme").addEventListener("click", () => {
+        currentTheme = currentTheme === "light" ? "dark" : "light";
+        chatbot.update({ appearance: { theme: currentTheme } });
+        log(`Updated theme -> ${currentTheme}`);
+      });
+      document.getElementById("btn-destroy").addEventListener("click", () => {
+        chatbot.destroy();
+      });
+    </script>
+  </body>
+</html>

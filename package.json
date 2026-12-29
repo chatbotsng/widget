@@ -1,0 +1,46 @@
+{
+  "name": "@chatbotsng/widget",
+  "version": "1.0.0",
+  "description": "Lightweight, zero-dependency, framework-independent JavaScript chat widget framework for Chatbots.ng.",
+  "main": "./dist/widget.cjs",
+  "module": "./dist/widget.esm.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/widget.esm.js",
+      "require": "./dist/widget.cjs"
+    },
+    "./browser": "./dist/widget.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "node --test tests/e2e/*.test.mjs"
+  },
+  "keywords": [
+    "chatbot",
+    "chat-widget",
+    "chatbots.ng",
+    "chatbotng",
+    "widget",
+    "embed",
+    "iframe",
+    "shadow-dom",
+    "vanilla-js"
+  ],
+  "author": "Chatbots.ng",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "webpack": "^5.114.5"
+  }
+}

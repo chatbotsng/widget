@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatbotNg — Multiple Independent Instances</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        color: #111827;
+        background: #f8fafc;
+        line-height: 1.6;
+      }
+      main {
+        max-width: 760px;
+        margin: 48px auto;
+        padding: 32px;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        margin-top: 20px;
+      }
+      .panel {
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 16px;
+      }
+      button {
+        margin: 4px 4px 0 0;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        background: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Multiple Independent ChatbotNg Instances</h1>
+      <p>
+        Both widgets run independently on the same page with separate configurations, Shadow DOM
+        containers, launchers, popups, iframes, and event listeners. Destroying one does not affect
+        the other.
+      </p>
+      <div class="grid">
+        <div class="panel">
+          <h3>Sales (bottom-right)</h3>
+          <button onclick="salesChat.toggle()">Toggle</button>
+          <button onclick="salesChat.update({ appearance: { badge: 2 } })">Set Badge (2)</button>
+          <button onclick="salesChat.destroy()">Destroy Sales</button>
+        </div>
+        <div class="panel">
+          <h3>Support (bottom-left)</h3>
+          <button onclick="supportChat.toggle()">Toggle</button>
+          <button onclick="supportChat.update({ appearance: { theme: 'dark' } })">Dark Theme</button>
+          <button onclick="supportChat.destroy()">Destroy Support</button>
+        </div>
+      </div>
+    </main>
+
+    <script src="../../dist/widget.js"></script>
+    <script>
+      const salesChat = new ChatbotNg({
+        url: "http://127.0.0.1:40463",
+        id: "sales-chat",
+        position: "bottom-right",
+        appearance: {
+          theme: "light",
+          primaryColor: "#6D45E8",
+          launcherIcon: "sparkle",
+          badge: 1,
+        },
+        popup: {
+          title: "Sales Assistant",
+          subtitle: "Ask about pricing & demos",
+        },
+        behavior: {
+          greetingMessage: "Questions about pricing?",
+          rememberState: false,
+        },
+      });
+
+      const supportChat = new ChatbotNg({
+        url: "http://127.0.0.1:40463",
+        id: "support-chat",
+        position: "bottom-left",
+        appearance: {
+          theme: "light",
+          primaryColor: "#0EA5E9",
+          launcherIcon: "support",
+        },
+        popup: {
+          title: "Customer Support",
+          subtitle: "We are here to help",
+        },
+        behavior: {
+          greetingMessage: "Need technical help?",
+          rememberState: false,
+        },
+      });
+
+      salesChat.on("open", () => console.log("[Sales] opened"));
+      supportChat.on("open", () => console.log("[Support] opened"));
+    </script>
+  </body>
+</html>
