@@ -259,51 +259,51 @@ A developer can include `dist/widget.js` via `<script>` or import `{ ChatbotNg }
 
 ## 6. Files Created and Modified
 
-| File Path | Action | Description |
-| --- | --- | --- |
-| `src/core/ChatbotNg.ts` | Created | Main class orchestrating config, lifecycle, events, Shadow DOM, launcher, popup, iframe, bridge, responsive/theme/Escape listeners |
-| `src/core/config.ts` | Created | `DEFAULT_CONFIG`, `resolveConfig`, `mergeConfig`, `cloneConfig` with validation and clamping |
-| `src/core/events.ts` | Created | Instance-isolated typed `EventEmitter` with safe snapshots & listener error isolation |
-| `src/core/lifecycle.ts` | Created | Lifecycle state machine and LIFO cleanup registry |
-| `src/core/types.ts` | Created | Public TypeScript contract and `BRIDGE_SOURCE` / `BRIDGE_VERSION` constants |
-| `src/launcher/launcher.ts` | Created | Floating launcher button, badge, dismissible greeting bubble |
-| `src/launcher/launcher.css` | Created | Shadow DOM `:host`, `.cb-root`, launcher, badge, and greeting styles |
-| `src/launcher/icons.ts` | Created | DOM-built inline SVG icons (Trusted-Types safe) |
-| `src/popup/popup.ts` | Created | Popup dialog, header, loading spinner, error/retry overlay |
-| `src/popup/popup.css` | Created | Desktop popup & mobile full-screen safe-area styles |
-| `src/iframe/iframe.ts` | Created | Lazy iframe creation, sandbox/allow attributes, reload, `about:blank` teardown |
-| `src/iframe/communication.ts` | Created | Pure `parseBridgeMessage()` validator and origin/source-verified `IframeBridge` |
-| `src/utils/url.ts` | Created | Standard `URL`-API `/embed` normalization and HTTPS enforcement |
-| `src/utils/color.ts` | Created | Safe CSS color validation and WCAG contrast calculation |
-| `src/utils/dom.ts` | Created | `createElement`, reference-counted mobile scroll lock, `onDomReady`, `resolveSystemTheme` |
-| `src/utils/storage.ts` | Created | Non-sensitive UI state persistence wrapper |
-| `src/utils/id.ts` | Created | FNV-1a hash, instance ID, and storage key generators |
-| `src/css.d.ts` | Created | TypeScript declaration for `*.css` string imports (excluded from `dist/`) |
-| `src/index.ts` | Modified | Named/default exports, public types, utilities, and `window.ChatbotNg` assignment |
-| `src/chatbots.ts`, `types/config.ts`, `types/mics.ts`, `out/` | Deleted | Unused pre-existing starter scaffold files |
-| `scripts/build.mjs` | Created | Multi-format TS 7 + webpack 5 build script with gzip size reporting |
-| `webpack.config.js` | Modified | Browser IIFE config using `asset/source` and `fullySpecified: false` |
-| `tsconfig.json` | Modified | Strict TS 7 browser config |
-| `tsconfig.build.json` | Created | Declaration-only emit config for `dist/` |
-| `package.json` | Modified | `alapa`-style metadata, `github.com/chatbotsng/widget`, exports, 14 scripts, 25 keywords |
-| `tests/unit/url.test.mjs` | Created | 9 URL normalization & security unit tests |
-| `tests/unit/core.test.mjs` | Created | 10 config, `EventEmitter`, and `parseBridgeMessage` unit tests |
-| `tests/e2e/browser.test.mjs` | Created | 8 headless Chrome CDP E2E tests |
-| `examples/index.html` | Modified | Index page linking all three examples |
-| `examples/basic-html/index.html` | Created | Full API controls + live event log demo (`http://127.0.0.1:40463`) |
-| `examples/custom-launcher/index.html` | Created | `hideLauncher: true` custom button demo (`http://127.0.0.1:40463`) |
-| `examples/multiple-instances/index.html` | Created | Two independent instances demo (`http://127.0.0.1:40463`, unique `id`s) |
-| `examples/mock-embed.html` | Created | Offline mock `/embed` page emitting test `postMessage` events |
-| `packages/react/README.md` | Created | Planned `@chatbotng/react` thin-adapter contract |
-| `packages/vue/README.md` | Created | Planned `@chatbotng/vue` thin-adapter contract |
-| `packages/angular/README.md` | Created | Planned `@chatbotng/angular` thin-adapter contract |
-| `README.md` | Created | Comprehensive developer guide |
-| `.prompt-template.md` | Created | Task request entry template |
-| `.prompt-instruction.md` | Created | Mandatory agent execution & handover checklist |
-| `.prompt/README.md`, `AGENTS.md`, `guidelines.md`, `implementation.md` | Created | Core prompt library files |
-| `.prompt/instructions/{general,core,ui,iframe-bridge,security,testing,adapters}.md` | Created | Task-specific engineering instruction fragments |
-| `.prompt/templates/implementation-report.md` | Created | Reusable `.implementation/` report template |
-| `.implementation/2026-12-29-initial-chatbotng-widget-framework.md` | Created | This detailed implementation report |
+| File Path                                                                           | Action   | Description                                                                                                                        |
+| ----------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `src/core/ChatbotNg.ts`                                                             | Created  | Main class orchestrating config, lifecycle, events, Shadow DOM, launcher, popup, iframe, bridge, responsive/theme/Escape listeners |
+| `src/core/config.ts`                                                                | Created  | `DEFAULT_CONFIG`, `resolveConfig`, `mergeConfig`, `cloneConfig` with validation and clamping                                       |
+| `src/core/events.ts`                                                                | Created  | Instance-isolated typed `EventEmitter` with safe snapshots & listener error isolation                                              |
+| `src/core/lifecycle.ts`                                                             | Created  | Lifecycle state machine and LIFO cleanup registry                                                                                  |
+| `src/core/types.ts`                                                                 | Created  | Public TypeScript contract and `BRIDGE_SOURCE` / `BRIDGE_VERSION` constants                                                        |
+| `src/launcher/launcher.ts`                                                          | Created  | Floating launcher button, badge, dismissible greeting bubble                                                                       |
+| `src/launcher/launcher.css`                                                         | Created  | Shadow DOM `:host`, `.cb-root`, launcher, badge, and greeting styles                                                               |
+| `src/launcher/icons.ts`                                                             | Created  | DOM-built inline SVG icons (Trusted-Types safe)                                                                                    |
+| `src/popup/popup.ts`                                                                | Created  | Popup dialog, header, loading spinner, error/retry overlay                                                                         |
+| `src/popup/popup.css`                                                               | Created  | Desktop popup & mobile full-screen safe-area styles                                                                                |
+| `src/iframe/iframe.ts`                                                              | Created  | Lazy iframe creation, sandbox/allow attributes, reload, `about:blank` teardown                                                     |
+| `src/iframe/communication.ts`                                                       | Created  | Pure `parseBridgeMessage()` validator and origin/source-verified `IframeBridge`                                                    |
+| `src/utils/url.ts`                                                                  | Created  | Standard `URL`-API `/embed` normalization and HTTPS enforcement                                                                    |
+| `src/utils/color.ts`                                                                | Created  | Safe CSS color validation and WCAG contrast calculation                                                                            |
+| `src/utils/dom.ts`                                                                  | Created  | `createElement`, reference-counted mobile scroll lock, `onDomReady`, `resolveSystemTheme`                                          |
+| `src/utils/storage.ts`                                                              | Created  | Non-sensitive UI state persistence wrapper                                                                                         |
+| `src/utils/id.ts`                                                                   | Created  | FNV-1a hash, instance ID, and storage key generators                                                                               |
+| `src/css.d.ts`                                                                      | Created  | TypeScript declaration for `*.css` string imports (excluded from `dist/`)                                                          |
+| `src/index.ts`                                                                      | Modified | Named/default exports, public types, utilities, and `window.ChatbotNg` assignment                                                  |
+| `src/chatbots.ts`, `types/config.ts`, `types/mics.ts`, `out/`                       | Deleted  | Unused pre-existing starter scaffold files                                                                                         |
+| `scripts/build.mjs`                                                                 | Created  | Multi-format TS 7 + webpack 5 build script with gzip size reporting                                                                |
+| `webpack.config.js`                                                                 | Modified | Browser IIFE config using `asset/source` and `fullySpecified: false`                                                               |
+| `tsconfig.json`                                                                     | Modified | Strict TS 7 browser config                                                                                                         |
+| `tsconfig.build.json`                                                               | Created  | Declaration-only emit config for `dist/`                                                                                           |
+| `package.json`                                                                      | Modified | `alapa`-style metadata, `github.com/chatbotsng/widget`, exports, 14 scripts, 25 keywords                                           |
+| `tests/unit/url.test.mjs`                                                           | Created  | 9 URL normalization & security unit tests                                                                                          |
+| `tests/unit/core.test.mjs`                                                          | Created  | 10 config, `EventEmitter`, and `parseBridgeMessage` unit tests                                                                     |
+| `tests/e2e/browser.test.mjs`                                                        | Created  | 8 headless Chrome CDP E2E tests                                                                                                    |
+| `examples/index.html`                                                               | Modified | Index page linking all three examples                                                                                              |
+| `examples/basic-html/index.html`                                                    | Created  | Full API controls + live event log demo (`http://127.0.0.1:40463`)                                                                 |
+| `examples/custom-launcher/index.html`                                               | Created  | `hideLauncher: true` custom button demo (`http://127.0.0.1:40463`)                                                                 |
+| `examples/multiple-instances/index.html`                                            | Created  | Two independent instances demo (`http://127.0.0.1:40463`, unique `id`s)                                                            |
+| `examples/mock-embed.html`                                                          | Created  | Offline mock `/embed` page emitting test `postMessage` events                                                                      |
+| `packages/react/README.md`                                                          | Created  | Planned `@chatbotng/react` thin-adapter contract                                                                                   |
+| `packages/vue/README.md`                                                            | Created  | Planned `@chatbotng/vue` thin-adapter contract                                                                                     |
+| `packages/angular/README.md`                                                        | Created  | Planned `@chatbotng/angular` thin-adapter contract                                                                                 |
+| `README.md`                                                                         | Created  | Comprehensive developer guide                                                                                                      |
+| `.prompt-template.md`                                                               | Created  | Task request entry template                                                                                                        |
+| `.prompt-instruction.md`                                                            | Created  | Mandatory agent execution & handover checklist                                                                                     |
+| `.prompt/README.md`, `AGENTS.md`, `guidelines.md`, `implementation.md`              | Created  | Core prompt library files                                                                                                          |
+| `.prompt/instructions/{general,core,ui,iframe-bridge,security,testing,adapters}.md` | Created  | Task-specific engineering instruction fragments                                                                                    |
+| `.prompt/templates/implementation-report.md`                                        | Created  | Reusable `.implementation/` report template                                                                                        |
+| `.implementation/2026-12-29-initial-chatbotng-widget-framework.md`                  | Created  | This detailed implementation report                                                                                                |
 
 Note on working tree: `git status -s` in `widget/` currently shows `M package.json` and untracked `.implementation/`, `.prompt-instruction.md`, `.prompt-template.md`, `.prompt/` (the earlier core implementation files are already committed at `c7adf2f`). `../app/` was not modified by this session (its pre-existing modified files were left untouched).
 
@@ -313,15 +313,15 @@ Note on working tree: `git status -s` in `widget/` currently shows `M package.js
 
 ### Automated Checks & Tests
 
-| Test | Command / Method | Result |
-| --- | --- | --- |
-| Typecheck | `npm run typecheck` | Passed (0 errors) |
-| Production build | `npm run build` | Passed (emitted `widget.js`, `widget.esm.js`, `widget.cjs`, maps, `.d.ts`) |
-| Module exports check | Node `import('./dist/widget.esm.js')` & CJS `require('./dist/widget.cjs')` | Passed (`BRIDGE_SOURCE`, `BRIDGE_VERSION`, `ChatbotNg`, `DEFAULT_CONFIG`, `buildEmbedUrl`, `default`) |
-| Unit tests — URL | `npm run test:unit` (`tests/unit/url.test.mjs`) | Passed (9/9) |
-| Unit tests — Core | `npm run test:unit` (`tests/unit/core.test.mjs`) | Passed (10/10) |
-| Headless Chrome E2E | `npm run test:e2e` (`tests/e2e/browser.test.mjs`, Chrome 159 via CDP) | Passed (8/8, 0 page errors) |
-| `package.json` validation | Node `JSON.parse` check | Passed (`@chatbotsng/widget 1.0.0`, 14 scripts, 25 keywords) |
+| Test                      | Command / Method                                                           | Result                                                                                                |
+| ------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Typecheck                 | `npm run typecheck`                                                        | Passed (0 errors)                                                                                     |
+| Production build          | `npm run build`                                                            | Passed (emitted `widget.js`, `widget.esm.js`, `widget.cjs`, maps, `.d.ts`)                            |
+| Module exports check      | Node `import('./dist/widget.esm.js')` & CJS `require('./dist/widget.cjs')` | Passed (`BRIDGE_SOURCE`, `BRIDGE_VERSION`, `ChatbotNg`, `DEFAULT_CONFIG`, `buildEmbedUrl`, `default`) |
+| Unit tests — URL          | `npm run test:unit` (`tests/unit/url.test.mjs`)                            | Passed (9/9)                                                                                          |
+| Unit tests — Core         | `npm run test:unit` (`tests/unit/core.test.mjs`)                           | Passed (10/10)                                                                                        |
+| Headless Chrome E2E       | `npm run test:e2e` (`tests/e2e/browser.test.mjs`, Chrome 159 via CDP)      | Passed (8/8, 0 page errors)                                                                           |
+| `package.json` validation | Node `JSON.parse` check                                                    | Passed (`@chatbotsng/widget 1.0.0`, 14 scripts, 25 keywords)                                          |
 
 ### Exact Test Cases Verified
 
@@ -349,11 +349,11 @@ Note on working tree: `git status -s` in `widget/` currently shows `M package.js
 
 ### Bundle Sizes (Latest Build)
 
-| Artifact | Raw | Gzip | Source Map |
-| --- | --- | --- | --- |
-| `dist/widget.js` | 44.12 kB | 11.51 kB | 105.0 kB |
-| `dist/widget.esm.js` | 44.22 kB | 11.61 kB | 105.1 kB |
-| `dist/widget.cjs` | 44.53 kB | 11.76 kB | 106.4 kB |
+| Artifact             | Raw      | Gzip     | Source Map |
+| -------------------- | -------- | -------- | ---------- |
+| `dist/widget.js`     | 44.12 kB | 11.51 kB | 105.0 kB   |
+| `dist/widget.esm.js` | 44.22 kB | 11.61 kB | 105.1 kB   |
+| `dist/widget.cjs`    | 44.53 kB | 11.76 kB | 106.4 kB   |
 
 ### Live Cross-Origin Verification (`http://127.0.0.1:40463`)
 
@@ -378,7 +378,7 @@ Note on working tree: `git status -s` in `widget/` currently shows `M package.js
 | Risk | Impact | Recommended Mitigation | Status |
 | --- | --- | --- | --- |
 | Headless Chrome `dsf:2` + `mobile:true` OOPIF rasterization quirk | Automated mobile screenshots appear zoomed 2× even when DOM layout is `390×791` | Verify visually in real browser/DevTools once `127.0.0.1:40463` is running | Open (verification) |
-| Missing `LICENSE` file in `widget/` | `npm` package lacks license text file on disk despite `"license": "MIT"` | Add MIT `LICENSE` file and append `"LICENSE"` to `package.json` `files` | Open |
+| Missing `LICENSE` file in `widget/` | `npm` package lacks license text file on disk despite `"license": "MIT"` | Added MIT `LICENSE` file (`© 2026 Bigiverse Limited. All rights reserved.`) and appended `"LICENSE"` to `package.json` `files` | Resolved |
 | `../app/` has no parent↔iframe `postMessage` emitters | `unread`, `conversation:started`, and remote `resize` remain dormant in live `/embed` | Add opt-in emitters in `../app/frontend/src/pages/embed/Embed.tsx` in a separate `app/` task | Open (optional) |
 | Local `examples/` use `http://127.0.0.1:40463` | Developers copying example URLs must swap to `https://` for production | Already noted in `examples/basic-html/index.html` comment and `README.md` | Resolved (documented) |
 | `npm run test:unit` / `test:e2e` depend on built `dist/` | Running tests after editing `src/` without rebuilding tests stale code | Always run `npm run build` before `npm test` (documented in `.prompt/instructions/testing.md`) | Resolved (documented) |
@@ -413,7 +413,7 @@ Note on working tree: `git status -s` in `widget/` currently shows `M package.js
 
 ### Essential Improvements
 
-1. Add an MIT `LICENSE` file in `widget/` and include `"LICENSE"` in `package.json` `files` before running `npm publish`.
+1. ~~Add an MIT `LICENSE` file in `widget/` and include `"LICENSE"` in `package.json` `files` before running `npm publish`.~~ *(Done — `© 2026 Bigiverse Limited. All rights reserved.`)*
 2. Visually confirm the full-screen mobile popup (`390×844`) in a normal browser / Chrome DevTools against a running `http://127.0.0.1:40463` (and HTTPS staging).
 3. Run `npm run test` (or `npm run build && npm test`) after any future code change prior to publishing.
 
@@ -430,7 +430,7 @@ Note on working tree: `git status -s` in `widget/` currently shows `M package.js
 ## 11. Outstanding Work and Limitations
 
 - **Pending manual check:** Mobile `deviceScaleFactor: 1` visual verification against live `http://127.0.0.1:40463` (server went offline during the final capture).
-- **Missing file:** `LICENSE` (MIT) not yet created on disk.
+- **Missing file:** Resolved — MIT `LICENSE` (`© 2026 Bigiverse Limited. All rights reserved.`) created and added to `package.json` `files`.
 - **Unpublished:** Package and git changes have not been committed, pushed, or published to npm (requires explicit user authorization).
 - **Temporary verification screenshots:** Stored only under the agent scratch directory (`/home/michael/.gemini/antigravity/brain/9fad67e2-1a2e-459d-859c-598690c19bea/scratch/`); not placed in the repository.
 
@@ -440,7 +440,7 @@ Note on working tree: `git status -s` in `widget/` currently shows `M package.js
 
 - **Version / Dist-tags:** `1.0.0` (scripts ready for `prerelease:alpha`, `prerelease:beta`, `patch`, `minor`, `major`, `publish:alpha`, `publish:beta`, `publish:latest` with `--access public`).
 - **CDN Artifact:** Upload `dist/widget.js` (+ `dist/widget.js.map`) to a versioned path such as `https://chatbots.ng/widget/v1/widget.js` with appropriate caching headers (immutable for patch-pinned URLs, short TTL/revalidation for `/v1/widget.js`).
-- **NPM Artifacts:** `dist/`, `package.json`, `README.md` (add `LICENSE` before publishing).
+- **NPM Artifacts:** `dist/`, `package.json`, `LICENSE`, `README.md`.
 - **Runtime Dependencies:** Zero.
 - **Host / Server Requirements:** Production chatbot URLs must use `https://` and have iframe embedding enabled in Chatbots.ng `/admin/config/embed` (`Content-Security-Policy: frame-ancestors *`). Production `../app/` should run with `APP_ENV=production` so guest cookies use `SameSite=None; Secure`.
 - **Rollback:** Revert CDN pointer to the previous versioned path or move npm `latest` dist-tag back to the prior release; no database migrations exist in `widget/`.
@@ -450,9 +450,9 @@ Note on working tree: `git status -s` in `widget/` currently shows `M package.js
 ## 13. Final Completion Report
 
 - **Requirements Completed:** Full v1.0.0 zero-dependency class-based widget framework, Shadow DOM launcher & responsive popup, safe `/embed` URL builder, lazy iframe with popup-auth-safe sandbox, strict `postMessage` bridge, multi-format build (11.51 kB gzip), 19 unit tests, 8 headless Chrome E2E tests, live cross-origin smoke test against `http://127.0.0.1:40463`, updated examples & `README.md`, planned adapter READMEs, `alapa`-aligned `package.json` (`github.com/chatbotsng/widget`), and full `.prompt/` + `.implementation/` agent guide library.
-- **Requirements Outstanding:** Manual normal-browser mobile visual check once `127.0.0.1:40463` is running; adding an MIT `LICENSE` file before npm publish.
+- **Requirements Outstanding:** Manual normal-browser mobile visual check once `127.0.0.1:40463` is running.
 - **Testing Status:** `typecheck` passed, `build` passed, `test:unit` 19/19 passed, `test:e2e` 8/8 passed (0 page errors), live desktop cross-origin `/embed` smoke test passed (0 console errors / exceptions), `package.json` JSON verified.
-- **Deployment Readiness:** Ready for alpha/staging after adding `LICENSE` and confirming live mobile rendering in a standard browser.
+- **Deployment Readiness:** Ready for alpha/staging after confirming live mobile rendering in a standard browser.
 - **Overall Status:** Completed.
 
 ### Handover Instructions
