@@ -13,32 +13,66 @@
     },
     "./browser": "./dist/widget.js"
   },
-  "files": [
-    "dist",
-    "README.md"
-  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chatbotsng/widget.git"
+  },
+  "homepage": "https://chatbots.ng",
+  "bugs": {
+    "url": "https://github.com/chatbotsng/widget/issues"
+  },
   "sideEffects": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "npm run typecheck && node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
     "test": "npm run test:unit && npm run test:e2e",
     "test:unit": "node --test tests/unit/*.test.mjs",
-    "test:e2e": "node --test tests/e2e/*.test.mjs"
+    "test:e2e": "node --test tests/e2e/*.test.mjs",
+    "publish:alpha": "npm run build && npm publish --access public --tag alpha",
+    "publish:beta": "npm run build && npm publish --access public --tag beta",
+    "publish:latest": "npm run build && npm publish --access public --tag latest",
+    "prerelease:alpha": "npm version prerelease --preid=alpha",
+    "prerelease:beta": "npm version prerelease --preid=beta",
+    "patch": "npm version patch",
+    "minor": "npm version minor",
+    "major": "npm version major",
+    "pack": "npm run build && npm pack"
   },
+  "author": "Michael Otache Odeh",
+  "license": "MIT",
+  "files": [
+    "dist/",
+    "package.json",
+    "README.md"
+  ],
   "keywords": [
     "chatbot",
     "chat-widget",
     "chatbots.ng",
     "chatbotng",
+    "chat-popup",
+    "customer-support",
+    "live-chat",
+    "ai-chat",
     "widget",
     "embed",
     "iframe",
     "shadow-dom",
-    "vanilla-js"
+    "vanilla-js",
+    "zero-dependency",
+    "framework-independent",
+    "javascript",
+    "typescript",
+    "es-modules",
+    "web-components",
+    "responsive",
+    "mobile-friendly",
+    "customizable",
+    "postmessage",
+    "cdn",
+    "npm-package"
   ],
-  "author": "Chatbots.ng",
-  "license": "MIT",
   "devDependencies": {
     "typescript": "^7.1.2",
     "webpack": "^5.114.5"
